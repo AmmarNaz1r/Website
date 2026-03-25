@@ -31,7 +31,7 @@ export function ContactSection() {
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            <span className="font-mono text-sm text-primary">06. What's Next?</span>
+            <span className="font-mono text-sm text-primary">06. Get In Contact</span>
           </motion.div>
 
           {/* Heading */}
@@ -51,8 +51,7 @@ export function ContactSection() {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="mx-auto mt-6 max-w-lg text-lg text-muted-foreground"
           >
-            I'm currently looking for new opportunities. Whether you have a question or just want to say hi, 
-            I'll try my best to get back to you!
+            Let's build something great together.
           </motion.p>
 
           {/* Email Button */}

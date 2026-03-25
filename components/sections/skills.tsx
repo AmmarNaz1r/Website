@@ -1,59 +1,55 @@
 "use client"
 
-import { motion, useInView } from "framer-motion"
-import { useRef } from "react"
-import { 
-  Code2, 
-  Database, 
-  Globe, 
-  Brain, 
-  Server, 
-  GitBranch,
-  Boxes,
-  Cpu
-} from "lucide-react"
+import { motion, useInView, useAnimationControls } from "framer-motion"
+import { useRef, useState, useEffect } from "react"
 
-const frameworksTools = [
-  "Python", "Java", "SQL", "NoSQL", "React", "Node.js", 
-  "JavaScript", "RESTful APIs", "Express", "EJS", 
-  "Git", "MySQL", "HTML/CSS"
+// All skills in a single array for the marquee
+const skills = [
+  "Python", "Java", "React", "Node.js", "SQL", "Machine Learning", "AI", 
+  "API Integration", "JavaScript", "TypeScript", "MongoDB", "MySQL", 
+  "TensorFlow", "Data Annotation", "Next.js", "Tailwind CSS"
 ]
 
-const domains = [
-  { name: "Machine Learning", icon: Brain },
-  { name: "Artificial Intelligence", icon: Cpu },
-  { name: "Web Development", icon: Globe },
-  { name: "Data Mining", icon: Database },
-  { name: "API Integration", icon: Server },
+// Vibrant colors for hover states
+const hoverColors = [
+  "from-cyan-400 to-teal-400",
+  "from-teal-400 to-emerald-400",
+  "from-emerald-400 to-cyan-400",
+  "from-cyan-500 to-blue-400",
+  "from-violet-400 to-purple-400",
 ]
 
 export function SkillsSection() {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: "-100px" })
+  const [isPaused, setIsPaused] = useState(false)
+  const [hoveredSkill, setHoveredSkill] = useState<string | null>(null)
+  const controls = useAnimationControls()
+  
+  // Duplicate skills multiple times for seamless infinite loop
+  const duplicatedSkills = [...skills, ...skills, ...skills, ...skills]
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  }
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20, scale: 0.95 },
-    visible: { 
-      opacity: 1, 
-      y: 0, 
-      scale: 1,
-      transition: { duration: 0.5 }
-    },
-  }
+  // Control animation play/pause with useAnimationControls
+  useEffect(() => {
+    if (isPaused) {
+      controls.stop()
+    } else {
+      controls.start({
+        x: ["0%", "-25%"],
+        transition: {
+          x: {
+            duration: 30,
+            repeat: Infinity,
+            ease: "linear",
+          },
+        },
+      })
+    }
+  }, [isPaused, controls])
 
   return (
-    <section id="skills" className="relative px-6 py-32">
-      <div className="mx-auto max-w-6xl">
+    <section id="skills" className="relative overflow-hidden px-6 py-32">
+      <div className="mx-auto max-w-7xl">
         <motion.div
           ref={ref}
           initial={{ opacity: 0, y: 50 }}
@@ -61,92 +57,77 @@ export function SkillsSection() {
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
           {/* Section label */}
-          <div className="mb-12 flex items-center gap-4">
+          <div className="mb-16 flex items-center gap-4">
             <span className="font-mono text-sm text-primary">02.</span>
             <h2 className="text-2xl font-bold sm:text-3xl">Skills & Technologies</h2>
             <div className="h-px flex-1 bg-border" />
           </div>
 
-          {/* Bento Grid Layout */}
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            animate={isInView ? "visible" : "hidden"}
-            className="grid gap-4 md:grid-cols-3 lg:grid-cols-4"
-          >
-            {/* Large card - Frameworks & Tools */}
-            <motion.div
-              variants={itemVariants}
-              whileHover={{ scale: 1.02, y: -5 }}
-              className="glass col-span-full rounded-2xl p-6 md:col-span-2 lg:col-span-2 lg:row-span-2"
+          {/* Single row infinite marquee - NO gradient masks */}
+          <div className="relative">
+            {/* Single marquee row */}
+            <div 
+              className="flex overflow-hidden py-4"
+              onMouseEnter={() => setIsPaused(true)}
+              onMouseLeave={() => {
+                setIsPaused(false)
+                setHoveredSkill(null)
+              }}
             >
-              <div className="mb-6 flex items-center gap-3">
-                <div className="rounded-xl bg-primary/20 p-3">
-                  <Code2 className="h-6 w-6 text-primary" />
-                </div>
-                <h3 className="text-xl font-semibold">Frameworks & Tools</h3>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {frameworksTools.map((skill, index) => (
-                  <motion.span
-                    key={skill}
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
-                    transition={{ duration: 0.3, delay: 0.1 + index * 0.05 }}
-                    whileHover={{ scale: 1.1, backgroundColor: "rgba(94, 234, 212, 0.2)" }}
-                    className="rounded-full bg-secondary px-4 py-2 text-sm font-medium text-foreground transition-colors"
-                  >
-                    {skill}
-                  </motion.span>
-                ))}
-              </div>
-            </motion.div>
-
-            {/* Domain cards */}
-            {domains.map((domain, index) => (
               <motion.div
-                key={domain.name}
-                variants={itemVariants}
-                whileHover={{ scale: 1.05, y: -5 }}
-                className="glass group flex flex-col items-center justify-center rounded-2xl p-6 text-center"
+                className="flex gap-6"
+                animate={controls}
               >
-                <motion.div 
-                  className="mb-4 rounded-xl bg-primary/20 p-4 transition-colors group-hover:bg-primary/30"
-                  whileHover={{ rotate: [0, -10, 10, 0] }}
-                  transition={{ duration: 0.5 }}
-                >
-                  <domain.icon className="h-8 w-8 text-primary" />
-                </motion.div>
-                <h4 className="text-sm font-medium text-muted-foreground group-hover:text-foreground transition-colors">
-                  {domain.name}
-                </h4>
+                {duplicatedSkills.map((skill, index) => {
+                  const colorIndex = index % hoverColors.length
+                  const isHovered = hoveredSkill === `${skill}-${index}`
+                  const isDimmed = hoveredSkill !== null && !isHovered
+                  
+                  return (
+                    <motion.div
+                      key={`${skill}-${index}`}
+                      onMouseEnter={() => setHoveredSkill(`${skill}-${index}`)}
+                      onMouseLeave={() => setHoveredSkill(null)}
+                      animate={{
+                        scale: isHovered ? 1.15 : 1,
+                        y: isHovered ? -8 : 0,
+                        opacity: isDimmed ? 0.4 : 1,
+                      }}
+                      transition={{ duration: 0.2 }}
+                      className={`
+                        relative cursor-pointer whitespace-nowrap rounded-full px-8 py-4 text-base font-semibold
+                        transition-all duration-300 ease-out
+                        ${isHovered 
+                          ? `bg-gradient-to-r ${hoverColors[colorIndex]} text-background shadow-lg shadow-primary/40` 
+                          : "glass text-foreground"
+                        }
+                      `}
+                    >
+                      <span className="relative z-10">{skill}</span>
+                      {isHovered && (
+                        <motion.div
+                          className="absolute inset-0 rounded-full bg-gradient-to-r from-primary/30 to-cyan-400/30 blur-xl"
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          exit={{ opacity: 0 }}
+                        />
+                      )}
+                    </motion.div>
+                  )
+                })}
               </motion.div>
-            ))}
+            </div>
+          </div>
 
-            {/* Additional decorative card */}
-            <motion.div
-              variants={itemVariants}
-              whileHover={{ scale: 1.02, y: -5 }}
-              className="glass col-span-full flex items-center justify-between rounded-2xl p-6 md:col-span-1 lg:col-span-2"
-            >
-              <div className="flex items-center gap-4">
-                <div className="rounded-xl bg-primary/20 p-3">
-                  <GitBranch className="h-6 w-6 text-primary" />
-                </div>
-                <div>
-                  <h3 className="font-semibold">Version Control</h3>
-                  <p className="text-sm text-muted-foreground">Git, GitHub, CI/CD</p>
-                </div>
-              </div>
-              <div className="hidden items-center gap-2 md:flex">
-                {["Git", "GitHub", "CI/CD"].map((item) => (
-                  <span key={item} className="rounded-full bg-secondary px-3 py-1 text-xs font-medium">
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
-          </motion.div>
+          {/* Subtitle */}
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={isInView ? { opacity: 1 } : { opacity: 0 }}
+            transition={{ delay: 0.5 }}
+            className="mt-12 text-center text-sm text-muted-foreground"
+          >
+            Hover over the row to pause and explore skills
+          </motion.p>
         </motion.div>
       </div>
     </section>

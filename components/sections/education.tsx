@@ -7,8 +7,8 @@ import { GraduationCap, Award, BookOpen } from "lucide-react"
 const education = [
   {
     degree: "BSc Computer Science",
-    institution: "University",
-    period: "2020 - 2024",
+    institution: "Goldsmiths, University of London",
+    period: "2022 - 2025",
     grade: "1st Class Honours",
     highlights: [
       "Specialized in Artificial Intelligence and Machine Learning",
@@ -113,8 +113,8 @@ export function EducationSection() {
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
                     transition={{ duration: 0.3, delay: 0.4 + index * 0.1 }}
-                    whileHover={{ scale: 1.05, backgroundColor: "rgba(94, 234, 212, 0.2)" }}
-                    className="rounded-full bg-secondary px-4 py-2 text-sm font-medium transition-colors"
+                    whileHover={{ scale: 1.05 }}
+                    className="rounded-full bg-secondary px-4 py-2 text-sm font-medium transition-colors hover:bg-primary/20"
                   >
                     {cert}
                   </motion.span>
